@@ -1,0 +1,131 @@
+.wrap {
+  max-width: 520px;
+  margin: 1.5rem auto;
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-ink);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: var(--border-ink);
+  margin-bottom: 1.25rem;
+}
+
+.tabBtn {
+  border: none;
+  background: var(--paper);
+  padding: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tabBtn + .tabBtn {
+  border-left: var(--border-ink);
+}
+
+.tabActive {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.heading {
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.sub {
+  margin: 0 0 1.2rem;
+  font-size: 0.94rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.input {
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 0.6rem 0.7rem;
+  font-size: 0.96rem;
+}
+
+.submitBtn {
+  border: var(--border-ink);
+  background: var(--signal);
+  color: var(--paper);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-ink-sm);
+  cursor: pointer;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--cobalt);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-ink);
+}
+
+.errorBox {
+  border: var(--border-ink);
+  background: var(--signal);
+  color: var(--paper);
+  padding: 0.55rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.demoBox {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--ink);
+}
+
+.demoTitle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+}
+
+.demoRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.demoBtn {
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 0.5rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.demoBtn:hover {
+  background: var(--cobalt);
+  color: var(--paper);
+}

@@ -1,0 +1,254 @@
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  border-bottom: var(--border-ink);
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.pageTitle {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 900;
+}
+
+.bookingGroup {
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-ink);
+  margin-bottom: 1.75rem;
+}
+
+.bookingHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1.1rem;
+}
+
+.bookingMeta {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.statusStamp {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border: var(--border-ink);
+  background: var(--cobalt);
+  color: var(--paper);
+}
+
+.statusCancelled {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.statusSignal {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+.cancelAllBtn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 0.4rem 0.7rem;
+  box-shadow: var(--shadow-ink-sm);
+  cursor: pointer;
+}
+
+.cancelAllBtn:hover:not(:disabled) {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+.ticketList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Physical perforated paper ticket with side tear notches */
+.ticketStub {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  border: var(--border-ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.ticketCancelled {
+  opacity: 0.68;
+}
+
+.ticketMain {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.ticketTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.ticketEventTitle {
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.ticketLineup {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.ticketDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(100px, 1fr));
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+  border-top: 2px dashed var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.detailLabel {
+  display: block;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.detailValue {
+  font-weight: 500;
+}
+
+.stubRight {
+  position: relative;
+  border-left: 2px dashed var(--ink);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--paper);
+}
+
+/* Semicircular perforated stub notches at top and bottom of the tear seam */
+.stubRight::before,
+.stubRight::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: var(--border-ink);
+  z-index: 2;
+}
+
+.stubRight::before {
+  top: -10px;
+}
+
+.stubRight::after {
+  bottom: -10px;
+}
+
+.ticketCode {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.cancelTicketBtn {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 0.32rem 0.5rem;
+  cursor: pointer;
+}
+
+.cancelTicketBtn:hover:not(:disabled) {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+.stateBox {
+  border: var(--border-ink);
+  background: var(--paper);
+  padding: 2rem;
+  box-shadow: var(--shadow-ink);
+}
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  border: var(--border-ink);
+  background: var(--signal);
+  color: var(--paper);
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.errorBox {
+  border: var(--border-ink);
+  background: var(--signal);
+  color: var(--paper);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 780px) {
+  .ticketStub {
+    grid-template-columns: 1fr;
+  }
+
+  .stubRight {
+    border-left: none;
+    border-top: 2px dashed var(--ink);
+  }
+
+  .stubRight::before,
+  .stubRight::after {
+    display: none;
+  }
+
+  .ticketDetailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: gigstub
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gigstub}
+    username: ${SPRING_DATASOURCE_USERNAME:gigstub}
+    password: ${SPRING_DATASOURCE_PASSWORD:gigstub_local_dev_pw}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+gigstub:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-override-me-gigstub-jwt-secret-key-256-bits}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  qr:
+    signing-secret: ${QR_SIGNING_SECRET:dev-only-override-me-gigstub-qr-secret}
+  booking:
+    hold-ttl-seconds: ${SEAT_HOLD_TTL_SECONDS:300}
+    max-seats-per-hold: ${MAX_SEATS_PER_HOLD:6}
+    pending-timeout-seconds: 120
+  rate-limit:
+    hold-per-min: ${RATE_LIMIT_HOLD_PER_MIN:30}
+    book-per-min: ${RATE_LIMIT_BOOK_PER_MIN:10}

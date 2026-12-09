@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gigstub-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gigstub}
+      POSTGRES_USER: ${POSTGRES_USER:-gigstub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gigstub_local_dev_pw}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gigstub} -d ${POSTGRES_DB:-gigstub}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: gigstub-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gigstub-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-gigstub}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-gigstub}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-gigstub_local_dev_pw}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      JWT_SECRET: ${JWT_SECRET:-dev-only-override-me-gigstub-jwt-secret-key-256-bits}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      QR_SIGNING_SECRET: ${QR_SIGNING_SECRET:-dev-only-override-me-gigstub-qr-secret}
+      SEAT_HOLD_TTL_SECONDS: ${SEAT_HOLD_TTL_SECONDS:-300}
+      MAX_SEATS_PER_HOLD: ${MAX_SEATS_PER_HOLD:-6}
+      RATE_LIMIT_HOLD_PER_MIN: ${RATE_LIMIT_HOLD_PER_MIN:-30}
+      RATE_LIMIT_BOOK_PER_MIN: ${RATE_LIMIT_BOOK_PER_MIN:-10}
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: gigstub-frontend
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+volumes:
+  postgres_data:
+  redis_data:

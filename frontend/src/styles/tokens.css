@@ -1,0 +1,16 @@
+:root {
+  --paper: #F2EBDD;
+  --ink: #141414;
+  --signal: #FF4B1F;
+  --cobalt: #2B3FFF;
+
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-body: 'Instrument Sans', sans-serif;
+
+  --border-ink: 2px solid var(--ink);
+  --shadow-ink: 4px 4px 0 var(--ink);
+  --shadow-ink-sm: 2px 2px 0 var(--ink);
+  --shadow-signal: 4px 4px 0 var(--signal);
+  --shadow-cobalt: 4px 4px 0 var(--cobalt);
+}

@@ -1,0 +1,18 @@
+# Build & Dependencies
+target/
+backend/target/
+frontend/dist/
+frontend/node_modules/
+*.log
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
